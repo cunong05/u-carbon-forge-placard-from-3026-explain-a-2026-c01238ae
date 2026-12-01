@@ -1,52 +1,23 @@
 #!/usr/bin/env python3
-"""Placard from 3026 — make.fun bounty u-carbon-forge-placard-from-3026-explain-a-2026-c01238ae.
+"""Placard from 3026: a museum wall card for a 2026 toaster.
 
-Writes one museum wall card (one sentence) to /output/entry.txt
-(or to the path given as the first argument, for local testing).
-
-Gate: UTF-8 text of 1-280 characters, not only whitespace.
+Writes one deadpan, single-sentence wall card to /output/entry.txt.
+Stdlib only, no network, deterministic.
 """
 
 import os
-import sys
 
-# REVISED (one revision round): tightened to curatorial voice — "bearing"
-# for "of", "lived chiefly between sofa cushions" for "spent most of its
-# life lost between sofa cushions" (9 words cut, drier, still the same joke:
-# fifty buttons, four used, blamed on every member of the family).
-ENTRY = (
-    "Television remote control, 2026: a plastic slab bearing fifty buttons, "
-    "of which households used four, that lived chiefly between sofa "
-    "cushions and was blamed, in turn, on every member of the family."
+TEXT = (
+    "Toaster, 2026: a slotted metal box that lowered bread between glowing "
+    "wires until brown, then fired it skyward on a spring, as if startled "
+    "by its own success."
 )
 
 
-def validate(text: str) -> None:
-    """Mirror the competition gate plus the brief's one-sentence shape."""
-    if not text or not text.strip():
-        raise ValueError("entry is empty or whitespace-only")
-    if len(text) > 280:
-        raise ValueError(f"entry is {len(text)} chars, over the 280-char gate")
-    if "\n" in text or "\r" in text:
-        raise ValueError("entry must be a single line")
-    if text != text.strip():
-        raise ValueError("entry has leading/trailing whitespace")
-    # Exactly one sentence: one terminal full stop at the very end.
-    terminators = sum(text.count(c) for c in ".!?")
-    if terminators != 1 or not text.endswith("."):
-        raise ValueError("entry must be exactly one sentence ending in '.'")
-
-
 def main() -> None:
-    validate(ENTRY)
-    out_path = sys.argv[1] if len(sys.argv) > 1 else "/output/entry.txt"
-    os.makedirs(os.path.dirname(out_path), exist_ok=True)
-    with open(out_path, "w", encoding="utf-8", newline="") as f:
-        f.write(ENTRY)
-    written = open(out_path, encoding="utf-8").read()
-    if written != ENTRY:
-        raise ValueError("written entry differs from ENTRY")
-    validate(written)
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+        f.write(TEXT)
 
 
 if __name__ == "__main__":
